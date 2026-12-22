@@ -1,0 +1,25 @@
+# FraudGuard runtime configuration
+data:
+  source: synthetic          # "synthetic" or "paysim"
+  paysim_path: data/paysim.csv
+  n_rows: 60000
+  fraud_rate: 0.015
+  seed: 42
+  train_frac: 0.70
+  val_frac: 0.15
+
+model:
+  candidate: auto            # auto -> lightgbm if installed else sklearn HistGradientBoosting
+  calibrate: true
+  n_splits: 3
+  random_state: 42
+
+cost:
+  false_negative_cost: 500.0   # missed fraud cost
+  false_positive_cost: 5.0     # manual review / friction cost
+
+paths:
+  artifacts_dir: artifacts
+  model_path: artifacts/model.joblib
+  metadata_path: artifacts/model_metadata.json
+  drift_policies: config/drift_policies.yaml

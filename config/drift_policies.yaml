@@ -1,0 +1,47 @@
+# Drift policy: warn / critical thresholds per metric.
+# A feature is flagged if any metric crosses its warn (or critical) threshold.
+numeric:
+  psi:
+    warn: 0.10
+    critical: 0.25
+  ks:
+    statistic:
+      warn: 0.08
+      critical: 0.15
+    p_value_warn: 0.01
+  wasserstein:
+    # normalized by reference std
+    warn: 0.10
+    critical: 0.25
+
+categorical:
+  psi:
+    warn: 0.10
+    critical: 0.25
+  chi2:
+    p_value_warn: 0.01
+
+prediction:
+  psi:
+    warn: 0.10
+    critical: 0.25
+
+multivariate:
+  domain_classifier:
+    # a finite-sample classifier separates similar windows slightly above 0.5,
+    # so require a meaningful margin before calling multivariate drift
+    auc_warn: 0.65
+    auc_critical: 0.80
+
+performance:
+  # minimum relative drop from baseline metric before flagging concept drift
+  pr_auc_relative_drop:
+    warn: 0.10
+    critical: 0.20
+
+windows:
+  min_reference_rows: 500
+  min_current_rows: 200
+  psi_bins: 10
+  # time-index columns that should not be treated as drifting features
+  exclude_features: ["step"]

@@ -1,0 +1,529 @@
+{
+  "generated_at": "2026-12-22T22:49:44.993355+00:00",
+  "overall_severity": "ok",
+  "drifted": false,
+  "drifted_features": [],
+  "drifted_metrics": [],
+  "results": [
+    {
+      "feature": "amount_log",
+      "kind": "numeric",
+      "metric": "psi",
+      "value": 0.006627036658881834,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "amount_log",
+      "kind": "numeric",
+      "metric": "ks",
+      "value": 0.022444444444444434,
+      "severity": "ok",
+      "warn_threshold": 0.08,
+      "critical_threshold": 0.15,
+      "extra": {
+        "p_value": 0.530366779140867
+      },
+      "drifted": false
+    },
+    {
+      "feature": "amount_log",
+      "kind": "numeric",
+      "metric": "wasserstein",
+      "value": 0.03363233854369011,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "oldbalanceOrg_log",
+      "kind": "numeric",
+      "metric": "psi",
+      "value": 0.005864144008229692,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "oldbalanceOrg_log",
+      "kind": "numeric",
+      "metric": "ks",
+      "value": 0.018777777777777727,
+      "severity": "ok",
+      "warn_threshold": 0.08,
+      "critical_threshold": 0.15,
+      "extra": {
+        "p_value": 0.7490745408134707
+      },
+      "drifted": false
+    },
+    {
+      "feature": "oldbalanceOrg_log",
+      "kind": "numeric",
+      "metric": "wasserstein",
+      "value": 0.04930269089496316,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "newbalanceOrig_log",
+      "kind": "numeric",
+      "metric": "psi",
+      "value": 0.00782430406387925,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "newbalanceOrig_log",
+      "kind": "numeric",
+      "metric": "ks",
+      "value": 0.036666666666666736,
+      "severity": "ok",
+      "warn_threshold": 0.08,
+      "critical_threshold": 0.15,
+      "extra": {
+        "p_value": 0.061788083088704475
+      },
+      "drifted": false
+    },
+    {
+      "feature": "newbalanceOrig_log",
+      "kind": "numeric",
+      "metric": "wasserstein",
+      "value": 0.0573954462572167,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "oldbalanceDest_log",
+      "kind": "numeric",
+      "metric": "psi",
+      "value": 0.004524884954174086,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "oldbalanceDest_log",
+      "kind": "numeric",
+      "metric": "ks",
+      "value": 0.02255555555555555,
+      "severity": "ok",
+      "warn_threshold": 0.08,
+      "critical_threshold": 0.15,
+      "extra": {
+        "p_value": 0.523960193644793
+      },
+      "drifted": false
+    },
+    {
+      "feature": "oldbalanceDest_log",
+      "kind": "numeric",
+      "metric": "wasserstein",
+      "value": 0.02999442696410482,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "newbalanceDest_log",
+      "kind": "numeric",
+      "metric": "psi",
+      "value": 0.002370979591722027,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "newbalanceDest_log",
+      "kind": "numeric",
+      "metric": "ks",
+      "value": 0.013222222222222246,
+      "severity": "ok",
+      "warn_threshold": 0.08,
+      "critical_threshold": 0.15,
+      "extra": {
+        "p_value": 0.9764073293312394
+      },
+      "drifted": false
+    },
+    {
+      "feature": "newbalanceDest_log",
+      "kind": "numeric",
+      "metric": "wasserstein",
+      "value": 0.019288751598928646,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "balance_delta_orig",
+      "kind": "numeric",
+      "metric": "psi",
+      "value": 0.006627036658881834,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "balance_delta_orig",
+      "kind": "numeric",
+      "metric": "ks",
+      "value": 0.022444444444444434,
+      "severity": "ok",
+      "warn_threshold": 0.08,
+      "critical_threshold": 0.15,
+      "extra": {
+        "p_value": 0.530366779140867
+      },
+      "drifted": false
+    },
+    {
+      "feature": "balance_delta_orig",
+      "kind": "numeric",
+      "metric": "wasserstein",
+      "value": 0.03802927057128476,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "balance_delta_dest",
+      "kind": "numeric",
+      "metric": "psi",
+      "value": 0.006627036658881834,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "balance_delta_dest",
+      "kind": "numeric",
+      "metric": "ks",
+      "value": 0.022444444444444434,
+      "severity": "ok",
+      "warn_threshold": 0.08,
+      "critical_threshold": 0.15,
+      "extra": {
+        "p_value": 0.530366779140867
+      },
+      "drifted": false
+    },
+    {
+      "feature": "balance_delta_dest",
+      "kind": "numeric",
+      "metric": "wasserstein",
+      "value": 0.038029270571284766,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "orig_balance_zero_after",
+      "kind": "numeric",
+      "metric": "psi",
+      "value": 0.0,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "orig_balance_zero_after",
+      "kind": "numeric",
+      "metric": "ks",
+      "value": 0.0,
+      "severity": "ok",
+      "warn_threshold": 0.08,
+      "critical_threshold": 0.15,
+      "extra": {
+        "p_value": 1.0
+      },
+      "drifted": false
+    },
+    {
+      "feature": "orig_balance_zero_after",
+      "kind": "numeric",
+      "metric": "wasserstein",
+      "value": 0.0,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "amount_to_oldbalance",
+      "kind": "numeric",
+      "metric": "psi",
+      "value": 0.007210067202159352,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "amount_to_oldbalance",
+      "kind": "numeric",
+      "metric": "ks",
+      "value": 0.03266666666666668,
+      "severity": "ok",
+      "warn_threshold": 0.08,
+      "critical_threshold": 0.15,
+      "extra": {
+        "p_value": 0.12633857461180797
+      },
+      "drifted": false
+    },
+    {
+      "feature": "amount_to_oldbalance",
+      "kind": "numeric",
+      "metric": "wasserstein",
+      "value": 0.040693747018480234,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "amount_to_dest_balance",
+      "kind": "numeric",
+      "metric": "psi",
+      "value": 0.007064801622443182,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "amount_to_dest_balance",
+      "kind": "numeric",
+      "metric": "ks",
+      "value": 0.021666666666666667,
+      "severity": "ok",
+      "warn_threshold": 0.08,
+      "critical_threshold": 0.15,
+      "extra": {
+        "p_value": 0.5759796822065695
+      },
+      "drifted": false
+    },
+    {
+      "feature": "amount_to_dest_balance",
+      "kind": "numeric",
+      "metric": "wasserstein",
+      "value": 0.01809352539120315,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "dest_balance_zero_before",
+      "kind": "numeric",
+      "metric": "psi",
+      "value": 0.0,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "dest_balance_zero_before",
+      "kind": "numeric",
+      "metric": "ks",
+      "value": 0.0,
+      "severity": "ok",
+      "warn_threshold": 0.08,
+      "critical_threshold": 0.15,
+      "extra": {
+        "p_value": 1.0
+      },
+      "drifted": false
+    },
+    {
+      "feature": "dest_balance_zero_before",
+      "kind": "numeric",
+      "metric": "wasserstein",
+      "value": 0.0,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "balance_mismatch_orig",
+      "kind": "numeric",
+      "metric": "psi",
+      "value": 0.0,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "balance_mismatch_orig",
+      "kind": "numeric",
+      "metric": "ks",
+      "value": 0.0,
+      "severity": "ok",
+      "warn_threshold": 0.08,
+      "critical_threshold": 0.15,
+      "extra": {
+        "p_value": 1.0
+      },
+      "drifted": false
+    },
+    {
+      "feature": "balance_mismatch_orig",
+      "kind": "numeric",
+      "metric": "wasserstein",
+      "value": 0.0,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "type",
+      "kind": "categorical",
+      "metric": "psi",
+      "value": 0.003875083070044384,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "type",
+      "kind": "categorical",
+      "metric": "chi2_p_value",
+      "value": 0.28930138208486583,
+      "severity": "ok",
+      "warn_threshold": 0.01,
+      "critical_threshold": 0.0001,
+      "extra": {
+        "chi2_statistic": 4.980527068584056,
+        "dof": 4
+      },
+      "drifted": false
+    },
+    {
+      "feature": "prediction_score",
+      "kind": "prediction",
+      "metric": "psi",
+      "value": 0.003297871939088396,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "extra": {},
+      "drifted": false
+    },
+    {
+      "feature": "pr_auc",
+      "kind": "performance",
+      "metric": "relative_drop",
+      "value": -0.228612288163578,
+      "severity": "ok",
+      "warn_threshold": 0.1,
+      "critical_threshold": 0.2,
+      "extra": {
+        "baseline": 0.7036710045014937,
+        "current": 0.8645388429549435
+      },
+      "drifted": false
+    },
+    {
+      "feature": "multivariate",
+      "kind": "multivariate",
+      "metric": "domain_classifier_auc",
+      "value": 0.49305212620027433,
+      "severity": "ok",
+      "warn_threshold": 0.65,
+      "critical_threshold": 0.8,
+      "extra": {},
+      "drifted": false
+    }
+  ],
+  "champion_metrics_on_reference": {
+    "roc_auc": 0.9089596008228652,
+    "pr_auc": 0.7036710045014937,
+    "brier": 0.0071290130858537816,
+    "recall_at_1pct_fpr": 0.8208955223880597,
+    "expected_cost": 6260.0,
+    "n_samples": 4500,
+    "n_positives": 67,
+    "threshold": 0.030904509235394603,
+    "tp": 55,
+    "fp": 52,
+    "tn": 4381,
+    "fn": 12,
+    "precision": 0.514018691588785,
+    "recall": 0.8208955223880597,
+    "f1": 0.632183908045977
+  },
+  "champion_metrics_on_current": {
+    "roc_auc": 0.9978319313155841,
+    "pr_auc": 0.8645388429549435,
+    "brier": 0.004712422355493261,
+    "recall_at_1pct_fpr": 1.0,
+    "expected_cost": 130.0,
+    "n_samples": 1800,
+    "n_positives": 26,
+    "threshold": 0.030904509235394603,
+    "tp": 26,
+    "fp": 26,
+    "tn": 1748,
+    "fn": 0,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666
+  },
+  "decision": {
+    "retrained": false,
+    "promoted": false,
+    "reason": "no drift detected"
+  }
+}
