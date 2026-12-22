@@ -12,6 +12,7 @@ artifacts/*.joblib
 artifacts/*.json
 artifacts/*.html
 artifacts/*.csv
+artifacts/*.db
 data/
 mlruns/
 mlflow.db

@@ -29,7 +29,12 @@ Streamlit, Docker, pytest, GitHub Actions**.
 - **Serving + UI**: FastAPI `/score`, `/explain`, `/score/batch`; Streamlit
   dashboard for model metrics, scenario validation, drift reports, and live
   scoring with feature attributions.
-- **Engineering hygiene**: 20 unit/integration tests, deterministic synthetic
+- **Prediction + delayed-label log**: every scored transaction is persisted to
+  SQLite (`artifacts/fraudguard.db`) with its raw features and model version;
+  `POST /labels` records ground truth when it arrives and
+  `fetch_labelled_window()` returns a ready-to-monitor window joined from the
+  log.
+- **Engineering hygiene**: 23 unit/integration tests, deterministic synthetic
   fallback, optional dependencies with sklearn fallbacks, CI workflow, Docker.
 
 ### Implemented vs. roadmap
@@ -38,11 +43,12 @@ Streamlit, Docker, pytest, GitHub Actions**.
 |---|---|
 | Training, calibration, cost-based threshold, evaluation | ✅ Implemented |
 | FastAPI scoring + explanations (SHAP if installed, importance fallback) | ✅ Implemented |
+| Prediction + delayed-label log (SQLite) + `/labels` endpoint + window loader | ✅ Implemented |
 | Drift engine + policy YAML + HTML/JSON reports + Slack webhook | ✅ Implemented |
 | Monitoring cycle: detect → retrain → gate → promote/backup | ✅ Implemented |
 | Drift-scenario validation harness + Streamlit dashboard | ✅ Implemented |
 | MLflow logging/registry helpers | ✅ Implemented (optional dep) |
-| Redis online feature store, PostgreSQL prediction log, Kafka replay, Prefect scheduler | 🔜 Roadmap (local cycle is a plain Python function, easy to wrap) |
+| Redis online feature store, PostgreSQL migration of the log, Kafka replay, Prefect scheduler | 🔜 Roadmap (local cycle is a plain Python function, easy to wrap) |
 | Real PaySim dataset | ✅ Loader included; synthetic fallback used offline |
 
 ---
@@ -190,7 +196,22 @@ Response: `score`, `decision`, `threshold`, and `reasons` (top feature
 attributions — SHAP when installed, otherwise model importance).
 
 Endpoints: `GET /health`, `GET /model`, `POST /score`, `POST /explain`,
-`POST /score/batch`, `GET /scores/recent` (in-memory ring buffer).
+`POST /score/batch`, `POST /labels`, `GET /log/stats`, `GET /scores/recent`.
+
+Every `/score` and `/score/batch` call returns a `prediction_id` and persists
+the transaction + score to the SQLite log. When the ground-truth outcome is
+known later:
+
+```bash
+curl -s -X POST localhost:8000/labels \
+  -H 'Content-Type: application/json' \
+  -d '{"prediction_id": "<id from /score>", "actual": 1}'
+
+curl -s localhost:8000/log/stats
+```
+
+`PredictionLogStore.fetch_labelled_window()` joins the two tables and returns a
+raw-feature frame ready for `analyze_drift` / `run_monitoring_cycle`.
 
 ---
 
@@ -218,12 +239,13 @@ fraudguard/
 │   │   └── drift_detector.py  # feature/prediction/performance report
 │   ├── explain/               # SHAP wrapper + importance fallback
 │   ├── serving/               # scorer.py, schemas.py, FastAPI app.py
+│   ├── storage/               # SQLite prediction + delayed-label log
 │   ├── orchestration/         # monitoring cycle (detect → retrain → gate)
 │   ├── registry/              # optional MLflow registration helpers
 │   └── reporting/             # JSON/HTML reports, Slack webhook
 ├── scripts/train.py, scripts/run_demo.py
 ├── dashboard/app.py
-├── tests/                     # 20 tests
+├── tests/                     # 23 tests
 ├── Dockerfile, docker-compose.yml, Makefile
 └── .github/workflows/ci.yml
 ```
@@ -253,11 +275,11 @@ fraudguard/
 > - Built an end-to-end fraud detection pipeline on 60k time-ordered transactions with leakage-safe temporal splits, row-local online-safe features, class-balanced gradient-boosted trees, probability calibration and cost-based thresholding, achieving **0.77 PR-AUC / 0.94 ROC-AUC** vs 0.14 / 0.85 for a logistic baseline and cutting expected fraud cost by **32%**.
 > - Implemented a configurable drift engine (PSI, KS, Wasserstein, Chi-square, prediction-score drift, domain-classifier multivariate check and rolling performance decay) with warn/critical policies and JSON/HTML reports.
 > - Automated drift-triggered retraining with a champion/challenger gate and model backup/rollback: validated **100% detection recall and 0% false alarms** across injected covariate/concept/label-noise scenarios, auto-promoting the concept-shift challenger while rejecting harmful retrains under covariate shift and label noise.
-> - Exposed low-latency scoring and feature attributions via FastAPI (`/score`, `/explain`, `/score/batch`) and a Streamlit dashboard; shipped 20 tests, Docker Compose and GitHub Actions CI.
+> - Exposed scoring and feature attributions via FastAPI (`/score`, `/explain`, `/score/batch`), persisted predictions and delayed labels in SQLite (`/labels`, window loader), and built a Streamlit dashboard; shipped 23 tests, Docker Compose and GitHub Actions CI.
 
 ## Roadmap
 
-1. Redis online feature store + PostgreSQL prediction/label tables (label delay queue).
+1. Redis online feature store + migrate the prediction/label log from SQLite to PostgreSQL.
 2. Kafka transaction replay and a Prefect/Airflow scheduled monitoring flow.
 3. LightGBM + SHAP in the default install for native TreeSHAP explanations.
 4. Drift-detector benchmark over repeated seeds (detection recall, mean delay, FAR).

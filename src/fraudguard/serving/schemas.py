@@ -50,6 +50,18 @@ class ScoreResponse(BaseModel):
     model_trained_at: str | None = None
     model_kind: str | None = None
     reasons: list[Reason] | None = None
+    prediction_id: str | None = None
+
+
+class LabelRequest(BaseModel):
+    prediction_id: str
+    actual: Literal[0, 1]
+
+
+class LabelResponse(BaseModel):
+    prediction_id: str
+    actual: Literal[0, 1]
+    labeled_at: str
 
 
 class BatchScoreRequest(BaseModel):

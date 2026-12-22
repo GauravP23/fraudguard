@@ -48,6 +48,7 @@ def test_serving_api_health_and_score(trained, monkeypatch):
 
     _, path, split = trained
     monkeypatch.setenv("FRAUDGUARD_MODEL_PATH", str(path))
+    monkeypatch.setenv("FRAUDGUARD_DB_PATH", str(path.parent / "serving.db"))
 
     from fraudguard.serving import app as app_module
 
@@ -80,6 +81,24 @@ def test_serving_api_health_and_score(trained, monkeypatch):
     explain = client.post("/explain", json=payload)
     assert explain.status_code == 200
     assert isinstance(explain.json()["reasons"], list)
+
+    # prediction was persisted; record a delayed label for it
+    prediction_id = body["prediction_id"]
+    assert prediction_id
+    stats = client.get("/log/stats").json()
+    assert stats["predictions"] >= 1
+
+    label_resp = client.post(
+        "/labels", json={"prediction_id": prediction_id, "actual": 1}
+    )
+    assert label_resp.status_code == 200
+    assert label_resp.json()["actual"] == 1
+    assert client.get("/log/stats").json()["labels"] >= 1
+
+    missing = client.post(
+        "/labels", json={"prediction_id": "does-not-exist", "actual": 0}
+    )
+    assert missing.status_code == 404
 
 
 def test_training_rejects_single_class():
